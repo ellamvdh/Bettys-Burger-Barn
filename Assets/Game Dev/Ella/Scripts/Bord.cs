@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Bord : MonoBehaviour, Placeable , Interactable
 {
+    [Header("Intactable / Placable info")]
     [SerializeField] public GameObject Snap;
     [SerializeField] public bool HoldingSomething = false;
     [SerializeField] public GameObject HoldingObject;
