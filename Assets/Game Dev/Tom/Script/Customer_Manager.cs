@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class Customer_Manager : MonoBehaviour
 {
+    public static Customer_Manager Instance;
+
     [Header("Customer Stats")]
     [SerializeField] private GameObject Customer;
 
@@ -12,9 +14,20 @@ public class Customer_Manager : MonoBehaviour
     //Check if a Customer is in line
     private bool customer_In_Line;
 
+    private void Awake()
+    {
+        if(Instance != null && Instance != this)
+        {
+            Destroy(Instance);
+        }
+        else
+        {
+            Instance = this;
+        }
+    }
     private void Start()
     {
-        //customer_Respawn();
+        customer_Respawn();
     }
 
     //Function to use when there is no Customer waiting in line
@@ -26,9 +39,10 @@ public class Customer_Manager : MonoBehaviour
 
     private IEnumerator customer_Spawn_Countdown()
     {
+        //If there is no Customer in line, a cooldown will play for the next Customer to appear
         if (!customer_In_Line)
         {
-            float spawnCooldown = Random.Range(10, 20);
+            float spawnCooldown = Random.Range(1, 5);
 
             while (spawnCooldown > 0)
             {
