@@ -88,7 +88,6 @@ public class PlayerMovement : MonoBehaviour
         Movement();
     }
 
-
     public void ActivateMovement(InputAction.CallbackContext context)
     {
         if (!activateMovement)
@@ -124,7 +123,6 @@ public class PlayerMovement : MonoBehaviour
             rb.linearVelocity = new Vector3(0, 0, 0);
             activateMovement = false;
         }
-
     }
 
     //Detect if the player is in range of an interactable object and set the canInteract variable to true.
