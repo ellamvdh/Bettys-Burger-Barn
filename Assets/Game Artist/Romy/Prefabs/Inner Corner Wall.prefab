@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &6020620857641373173
+--- !u!1001 &1711418175429388337
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 9f8aee628627f1c4fbc2829793ac82b3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.535974
+      value: 5.629619
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9f8aee628627f1c4fbc2829793ac82b3, type: 3}
       propertyPath: m_LocalPosition.y
@@ -18,11 +18,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9f8aee628627f1c4fbc2829793ac82b3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.9884136
+      value: 3.6820686
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9f8aee628627f1c4fbc2829793ac82b3, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071069
+      value: 0.70710653
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9f8aee628627f1c4fbc2829793ac82b3, type: 3}
       propertyPath: m_LocalRotation.x
@@ -30,7 +30,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9f8aee628627f1c4fbc2829793ac82b3, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.70710677
+      value: 0.7071071
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9f8aee628627f1c4fbc2829793ac82b3, type: 3}
       propertyPath: m_LocalRotation.z
@@ -48,10 +48,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -7511558181221131132, guid: 9f8aee628627f1c4fbc2829793ac82b3, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 16cecb98d2a6ece4b95688ece315b799, type: 2}
     - target: {fileID: 919132149155446097, guid: 9f8aee628627f1c4fbc2829793ac82b3, type: 3}
       propertyPath: m_Name
       value: Inner Corner Wall
@@ -62,23 +58,23 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9f8aee628627f1c4fbc2829793ac82b3, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2948058855965973884}
+      addedObject: {fileID: 7087830613008215455}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9f8aee628627f1c4fbc2829793ac82b3, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2495806548901585181}
+      addedObject: {fileID: 3486016687404490762}
   m_SourcePrefab: {fileID: 100100000, guid: 9f8aee628627f1c4fbc2829793ac82b3, type: 3}
---- !u!1 &6867113209540161700 stripped
+--- !u!1 &1945911361264457056 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9f8aee628627f1c4fbc2829793ac82b3, type: 3}
-  m_PrefabInstance: {fileID: 6020620857641373173}
+  m_PrefabInstance: {fileID: 1711418175429388337}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &2948058855965973884
+--- !u!65 &7087830613008215455
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6867113209540161700}
+  m_GameObject: {fileID: 1945911361264457056}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -91,15 +87,15 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.0000002, y: 3, z: 0.21115142}
-  m_Center: {x: 0.000000059604645, y: 1.5, z: 0.00557553}
---- !u!65 &2495806548901585181
+  m_Size: {x: 1.0000002, y: 3, z: 0.20912765}
+  m_Center: {x: -0.3063454, y: 1.5, z: -0.08908208}
+--- !u!65 &3486016687404490762
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6867113209540161700}
+  m_GameObject: {fileID: 1945911361264457056}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -112,5 +108,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.2124521, y: 3, z: 1.0000002}
-  m_Center: {x: 0.3937742, y: 1.5, z: 0.4000001}
+  m_Size: {x: 0.19639657, y: 3, z: 1.0000002}
+  m_Center: {x: 0.095456526, y: 1.5, z: 0.30635428}
