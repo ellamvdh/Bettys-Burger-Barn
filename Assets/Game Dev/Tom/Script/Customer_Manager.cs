@@ -27,17 +27,17 @@ public class Customer_Manager : MonoBehaviour
     }
     private void Start()
     {
-        customer_Respawn();
+        Customer_Respawn();
     }
 
     //Function to use when there is no Customer waiting in line
-    public void customer_Respawn()
+    public void Customer_Respawn()
     {
         customer_In_Line = false;
-        StartCoroutine(customer_Spawn_Countdown());
+        StartCoroutine(Customer_Spawn_Countdown());
     }
 
-    private IEnumerator customer_Spawn_Countdown()
+    private IEnumerator Customer_Spawn_Countdown()
     {
         //If there is no Customer in line, a cooldown will play for the next Customer to appear
         if (!customer_In_Line)

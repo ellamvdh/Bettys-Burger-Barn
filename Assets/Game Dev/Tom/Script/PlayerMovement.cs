@@ -59,11 +59,11 @@ public class PlayerMovement : MonoBehaviour
         InteractButton.action.Enable();
         InteractButton.action.performed += Interact;
     }
-    private void OnDisable()
-    {
-        playerControls.FindActionMap("Xbox Controller").Disable();
-        InteractButton.action.Disable();
-    }
+    //private void OnDisable()
+    //{
+    //    playerControls.FindActionMap("Xbox Controller").Disable();
+    //    InteractButton.action.Disable();
+    //}
 
     private void Awake()
     {
@@ -123,6 +123,7 @@ public class PlayerMovement : MonoBehaviour
         else
         {
             rb.linearVelocity = new Vector3(0, 0, 0);
+            rb.angularVelocity = new Vector3(0, 0, 0);
             activateMovement = false;
         }
     }

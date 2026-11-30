@@ -127,4 +127,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 713bdcacc19a35e478e8cabfb18632cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Customer_Behaviour
+  burger_Ingredients:
+  - Cheese
+  - Bacon
+  - Hamburger
+  - Pickles
+  - Lettuce
+  - Onions
+  - Tomato
+  - 
   table_Size: {fileID: 0}
