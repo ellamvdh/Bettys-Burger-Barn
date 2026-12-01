@@ -5,7 +5,7 @@ public class Table_Size : MonoBehaviour
 {
     [SerializeField] private List<GameObject> Seats;
 
-    public void ChoseSeat(GameObject Customer)
+    public void Chose_Seat(GameObject Customer)
     {
         //Check the amount of seats the table has
         int Seat = Random.Range(0, Seats.Count);
