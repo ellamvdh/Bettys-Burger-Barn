@@ -31,6 +31,10 @@ public class PlayerMovement : MonoBehaviour
    
     [SerializeField] GameObject SnapPoint;
     [SerializeField] GameObject PickedUpItem;
+    
+    [Header("NPC Status")]
+    [SerializeField] private bool nearNpc = false;
+
     // De Grab waarvan het keuzemenu nu open staat
     private Grab activeGrab;
 
@@ -149,6 +153,11 @@ public class PlayerMovement : MonoBehaviour
             interactableObject = other.gameObject;
             canInteract = true;
         }
+
+        if (other.CompareTag("NPC"))
+        {
+            nearNpc = true;
+        }
     }
 
     //Detect if the player is out of range of an interactable object and set the canInteract variable to false.
@@ -163,6 +172,10 @@ public class PlayerMovement : MonoBehaviour
         WhereToPlace = null;
         pickupstate = PickUpState.none;
 
+        if (other.CompareTag("NPC"))
+        {
+            nearNpc = false;
+        }
     }
 
     //Interact with the object if A is pressed and the player is in range of the object.
@@ -180,6 +193,12 @@ public class PlayerMovement : MonoBehaviour
         else if (canInteract && interactableObject != null && !PickedUp)
         {
             GrabObject();
+        }
+
+        if (nearNpc = true)
+        {
+            // NPCSeatAssigner.Instance.AssignRandomSeat();
+            Debug.Log("Test");
         }
     }
 
