@@ -1,17 +1,15 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-
 public class NPCSeatAssigner : MonoBehaviour
 {
-
-    public static NPCSeatAssigner Instance;
     public UnityEvent onSeatAssigned;
     public UnityEvent onNoSeatAvailable;
     public UnityEvent onSeated;
 
     Seat currentSeat;
 
+    // call this from your player interaction, only reserves the seat
     public bool AssignRandomSeat()
     {
         if (currentSeat != null) return false;
@@ -25,11 +23,16 @@ public class NPCSeatAssigner : MonoBehaviour
         }
 
         onSeatAssigned.Invoke();
-        {
-            transform.SetPositionAndRotation(currentSeat.sitPoint.position, currentSeat.sitPoint.rotation);
-        }
-
         return true;
+    }
+
+    // the seat calls this once the player has interacted with it
+    public void SitDown()
+    {
+        transform.position = currentSeat.sitPoint.position;
+        transform.rotation = currentSeat.sitPoint.rotation;
+
+        onSeated.Invoke();
     }
 
     public void LeaveSeat()
@@ -40,7 +43,7 @@ public class NPCSeatAssigner : MonoBehaviour
         currentSeat = null;
     }
 
-    private void OnDestroy()
+    void OnDestroy()
     {
         if (currentSeat != null && SeatManager.Instance != null)
         {

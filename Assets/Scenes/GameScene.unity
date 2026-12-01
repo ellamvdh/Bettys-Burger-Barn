@@ -868,6 +868,37 @@ Transform:
   - {fileID: 1123222995}
   m_Father: {fileID: 1856202753}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &154193002
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 154193003}
+  m_Layer: 0
+  m_Name: SitPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &154193003
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 154193002}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 911924640}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &161278764
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2350,6 +2381,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Seat
   sitPoint: {fileID: 2139754065}
+  seatRenderer: {fileID: 424151985}
+  reservedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!65 &424151984
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4023,6 +4056,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Seat
   sitPoint: {fileID: 2001971231}
+  seatRenderer: {fileID: 773832766}
+  reservedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!65 &773832765
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4729,6 +4764,7 @@ GameObject:
   - component: {fileID: 911924643}
   - component: {fileID: 911924642}
   - component: {fileID: 911924641}
+  - component: {fileID: 911924644}
   m_Layer: 0
   m_Name: Chair (2)
   m_TagString: Untagged
@@ -4748,7 +4784,8 @@ Transform:
   m_LocalPosition: {x: -0.9779997, y: 0.36, z: 0.06500006}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 154193003}
   m_Father: {fileID: 728436765}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &911924641
@@ -4829,6 +4866,21 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 911924639}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &911924644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 911924639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a962459cbe0e72499f48ee1ce45a166, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Seat
+  sitPoint: {fileID: 154193003}
+  seatRenderer: {fileID: 911924642}
+  reservedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!1 &926667505
 GameObject:
   m_ObjectHideFlags: 0
@@ -7053,6 +7105,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Seat
   sitPoint: {fileID: 582254591}
+  seatRenderer: {fileID: 1243394127}
+  reservedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!1001 &1260109495
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8238,6 +8292,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Seat
   sitPoint: {fileID: 1984912651}
+  seatRenderer: {fileID: 1485096404}
+  reservedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!65 &1485096403
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10347,6 +10403,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Seat
   sitPoint: {fileID: 815193100}
+  seatRenderer: {fileID: 1800519334}
+  reservedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!65 &1800519333
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11447,6 +11505,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Seat
   sitPoint: {fileID: 1111860660}
+  seatRenderer: {fileID: 2046489572}
+  reservedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!65 &2046489571
 BoxCollider:
   m_ObjectHideFlags: 0

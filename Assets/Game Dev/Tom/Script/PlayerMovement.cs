@@ -31,9 +31,10 @@ public class PlayerMovement : MonoBehaviour
    
     [SerializeField] GameObject SnapPoint;
     [SerializeField] GameObject PickedUpItem;
-    
+
     [Header("NPC Status")]
-    [SerializeField] private bool nearNpc = false;
+    [SerializeField] private NPCSeatAssigner npcInRange;
+    [SerializeField] private Seat seatInRange;
 
     // De Grab waarvan het keuzemenu nu open staat
     private Grab activeGrab;
@@ -156,7 +157,13 @@ public class PlayerMovement : MonoBehaviour
 
         if (other.CompareTag("NPC"))
         {
-            nearNpc = true;
+            npcInRange = other.GetComponentInParent<NPCSeatAssigner>();
+        }
+
+        Seat seat = other.GetComponentInParent<Seat>();
+        if (seat != null)
+        {
+            seatInRange = seat;
         }
     }
 
@@ -174,7 +181,13 @@ public class PlayerMovement : MonoBehaviour
 
         if (other.CompareTag("NPC"))
         {
-            nearNpc = false;
+            npcInRange = null;
+        }
+
+        Seat seat = other.GetComponentInParent<Seat>();
+        if (seat != null && seat == seatInRange)
+        {
+            seatInRange = null;
         }
     }
 
@@ -195,10 +208,14 @@ public class PlayerMovement : MonoBehaviour
             GrabObject();
         }
 
-        if (nearNpc = true)
+        if (npcInRange != null)
         {
-            // NPCSeatAssigner.Instance.AssignRandomSeat();
-            Debug.Log("Test");
+            npcInRange.AssignRandomSeat();
+        }
+
+        if (seatInRange != null)
+        {
+            seatInRange.ConfirmSeat();
         }
     }
 

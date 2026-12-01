@@ -57,5 +57,6 @@ public class Customer_Behaviour : MonoBehaviour
     public void Give_Order()
     {
         food = chosen_Food_Order.Burger;
+        Debug.Log("Test");
     }
 }
