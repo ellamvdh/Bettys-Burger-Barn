@@ -134,8 +134,9 @@ public class PlayerMovement : MonoBehaviour
     }
 
     //Detect if the player is in range of an interactable object and set the canInteract variable to true.
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerStay(Collider other)
     {
+        //Placeable place
         if(other.gameObject.TryGetComponent<Placeable>(out var placeable))
         {
             WhereToPlace = other.gameObject.GetComponent<Bord>();
@@ -149,17 +150,21 @@ public class PlayerMovement : MonoBehaviour
             }
                
         }
+
+        //Ingredient Table
         else if (other.gameObject.TryGetComponent<Interactable>(out var interactable))
         {
             interactableObject = other.gameObject;
             canInteract = true;
         }
 
+        //Interact with Npc
         if (other.CompareTag("NPC"))
         {
             npcInRange = other.GetComponentInParent<NPCSeatAssigner>();
         }
 
+        //Interact with Seat
         Seat seat = other.GetComponentInParent<Seat>();
         if (seat != null)
         {
@@ -170,6 +175,7 @@ public class PlayerMovement : MonoBehaviour
     //Detect if the player is out of range of an interactable object and set the canInteract variable to false.
     private void OnTriggerExit(Collider other)
     {
+        //Interactable objects out of reach
         if(canInteract && other.gameObject == interactableObject)
         {
             canInteract = false;
@@ -179,11 +185,13 @@ public class PlayerMovement : MonoBehaviour
         WhereToPlace = null;
         pickupstate = PickUpState.none;
 
+        //Npc out of reach
         if (other.CompareTag("NPC"))
         {
             npcInRange = null;
         }
 
+        //Seat out of Reach
         Seat seat = other.GetComponentInParent<Seat>();
         if (seat != null && seat == seatInRange)
         {
