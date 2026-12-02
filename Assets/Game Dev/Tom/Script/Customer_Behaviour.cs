@@ -31,6 +31,7 @@ public class Customer_Behaviour : MonoBehaviour
     public void Sit_Action()
     {
         //table_Size.Chose_Seat(gameObject);
+        Customer_Manager.Instance.Customer_Respawn();
         StartCoroutine(Choose_Order());
     }
 

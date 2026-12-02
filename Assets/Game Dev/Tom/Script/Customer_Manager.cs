@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Customer_Manager : MonoBehaviour
@@ -10,6 +11,8 @@ public class Customer_Manager : MonoBehaviour
 
     //The position of where the Customer Spawns in
     [SerializeField] private Transform customer_Spawn_Point;
+
+    private List<GameObject> total_Amount_Customers;
 
     //Check if a Customer is in line
     private bool customer_In_Line;
@@ -34,7 +37,11 @@ public class Customer_Manager : MonoBehaviour
     public void Customer_Respawn()
     {
         customer_In_Line = false;
-        StartCoroutine(Customer_Spawn_Countdown());
+
+        if(total_Amount_Customers.Count < 5)
+        {
+            StartCoroutine(Customer_Spawn_Countdown());
+        }
     }
 
     private IEnumerator Customer_Spawn_Countdown()
@@ -53,6 +60,7 @@ public class Customer_Manager : MonoBehaviour
         customer_In_Line = true;
 
         GameObject new_Customer = Instantiate(Customer, customer_Spawn_Point);
+        total_Amount_Customers.Add(new_Customer);
         new_Customer.transform.SetParent(null);
 
         yield return null;
