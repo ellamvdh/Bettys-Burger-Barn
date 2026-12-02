@@ -22,7 +22,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bbe01d9679de49c4381cbb79557d8055, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bbe01d9679de49c4381cbb79557d8055, type: 3}
       propertyPath: m_LocalRotation.x
@@ -30,11 +30,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bbe01d9679de49c4381cbb79557d8055, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bbe01d9679de49c4381cbb79557d8055, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bbe01d9679de49c4381cbb79557d8055, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -42,7 +42,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bbe01d9679de49c4381cbb79557d8055, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 180
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bbe01d9679de49c4381cbb79557d8055, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -113,7 +113,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 713bdcacc19a35e478e8cabfb18632cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Customer_Behaviour
-  burger_Ingredients: []
+  set_Of_Orders:
+  - {fileID: 11400000, guid: b0261b482b1f6e44194d72d938084d22, type: 2}
+  - {fileID: 11400000, guid: 9787a758ebedf9340b68394c4e2ad0df, type: 2}
+  chosen_Ingredients: []
   table_Size: {fileID: 0}
 --- !u!114 &4482255152160694395
 MonoBehaviour:
@@ -138,7 +141,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 4857160427263639514}
         m_TargetAssemblyTypeName: Customer_Behaviour, Assembly-CSharp
-        m_MethodName: Give_Order
+        m_MethodName: Sit_Action
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
