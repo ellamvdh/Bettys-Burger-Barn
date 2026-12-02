@@ -12,7 +12,7 @@ public class Customer_Manager : MonoBehaviour
     //The position of where the Customer Spawns in
     [SerializeField] private Transform customer_Spawn_Point;
 
-    private List<GameObject> total_Amount_Customers;
+    [SerializeField] private List<GameObject> total_Amount_Customers;
 
     //Check if a Customer is in line
     private bool customer_In_Line;
@@ -38,7 +38,7 @@ public class Customer_Manager : MonoBehaviour
     {
         customer_In_Line = false;
 
-        if(total_Amount_Customers.Count < 5)
+        if(total_Amount_Customers.Count < 6)
         {
             StartCoroutine(Customer_Spawn_Countdown());
         }

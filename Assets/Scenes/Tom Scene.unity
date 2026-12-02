@@ -1235,6 +1235,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4121960525382783567, guid: 04ec0e84a177ba84cae89c6ef04ffd9b, type: 3}
+      propertyPath: total_Amount_Customers.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4741102907973615412, guid: 04ec0e84a177ba84cae89c6ef04ffd9b, type: 3}
       propertyPath: m_Name
       value: Customer Manager (NPC Spawn Point)
