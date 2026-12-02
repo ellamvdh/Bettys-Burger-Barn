@@ -10,9 +10,12 @@ public class Customer_Behaviour : MonoBehaviour
 
     private bool ready_To_Give_Order;
 
+    private NPCSeatAssigner npcSeatAssigner;
+
     [Header("Order System")]
 
     [SerializeField] private List<Orders> set_Of_Orders;
+
 
     private enum chosen_Food_Order
     {
@@ -40,6 +43,8 @@ public class Customer_Behaviour : MonoBehaviour
         //table_Size = FindAnyObjectByType<Table_Size>();
         //Sit_Action();
         //Give_Order();
+
+        npcSeatAssigner = gameObject.GetComponent<NPCSeatAssigner>();
     }
 
     private IEnumerator Choose_Order()
@@ -94,5 +99,19 @@ public class Customer_Behaviour : MonoBehaviour
                 }
             }
         }
+    }
+
+    private IEnumerator IsEating()
+    {
+        float eating_duration = Random.Range(10, 25);
+
+        while(eating_duration > 0)
+        {
+            eating_duration -= Time.deltaTime;
+            yield return new WaitForEndOfFrame();
+        }
+
+        npcSeatAssigner.LeaveSeat();
+
     }
 }
