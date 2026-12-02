@@ -30,7 +30,7 @@ public class Customer_Behaviour : MonoBehaviour
     //The Customer sits down at chosen table
     public void Sit_Action()
     {
-        table_Size.Chose_Seat(gameObject);
+        //table_Size.Chose_Seat(gameObject);
         StartCoroutine(Choose_Order());
     }
 
@@ -38,7 +38,7 @@ public class Customer_Behaviour : MonoBehaviour
     {
         //table_Size = FindAnyObjectByType<Table_Size>();
         //Sit_Action();
-        Give_Order();
+        //Give_Order();
     }
 
     private IEnumerator Choose_Order()
@@ -52,7 +52,8 @@ public class Customer_Behaviour : MonoBehaviour
             yield return new WaitForEndOfFrame();
         }
 
-        ready_To_Give_Order = true;
+        //ready_To_Give_Order = true;
+        Give_Order();
 
         yield return null;
     }
@@ -66,6 +67,18 @@ public class Customer_Behaviour : MonoBehaviour
         int chosen_Order = Random.Range(0, amount_Of_Orders);
 
         food = (chosen_Food_Order)chosen_Order;
+
+        if(food == chosen_Food_Order.Burger)
+        {
+            BurgerOrder();
+        }
+
+        int order_Fries = Random.Range(0, 2);
+
+        if(order_Fries == 0)
+        {
+            chosen_Ingredients.Add("Fries");
+        }
     }
 
     private void BurgerOrder()
