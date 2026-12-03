@@ -30,7 +30,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] InputAction interactAction;
    
     [SerializeField] GameObject SnapPoint;
-    [SerializeField] GameObject PickedUpItem;
+    [SerializeField] private GameObject PickedUpItem;
 
     [Header("NPC Status")]
     [SerializeField] private NPCSeatAssigner npcInRange;
@@ -140,7 +140,7 @@ public class PlayerMovement : MonoBehaviour
         if(other.gameObject.TryGetComponent<Placeable>(out var placeable))
         {
             WhereToPlace = other.gameObject.GetComponent<Bord>();
-            if(WhereToPlace.HoldingSomething == false)
+            if(WhereToPlace.HoldingSomething == false || WhereToPlace.HoldingSomething == true && other.gameObject == General_Game_Manager.Instance.Board && PickedUpItem != null)
             {
                 pickupstate = PickUpState.CanPlace;
             }
@@ -148,7 +148,6 @@ public class PlayerMovement : MonoBehaviour
             {
                 pickupstate = PickUpState.CanPickUp;
             }
-               
         }
 
         //Ingredient Table
@@ -202,10 +201,9 @@ public class PlayerMovement : MonoBehaviour
     //Interact with the object if A is pressed and the player is in range of the object.
     private void Interact(InputAction.CallbackContext context)
     {
-        if (pickupstate == PickUpState.CanPickUp && WhereToPlace.HoldingSomething == true)
+        if (pickupstate == PickUpState.CanPickUp && WhereToPlace.HoldingSomething == true && PickedUpItem == null)
         {
             PickUp();
-
         }
         if (PickedUp && pickupstate == PickUpState.CanPlace)
         {
@@ -229,21 +227,18 @@ public class PlayerMovement : MonoBehaviour
 
     private void PickUp()
     {
-        WhereToPlace.HoldingObject.transform.parent = SnapPoint.transform;
-        WhereToPlace.HoldingObject.transform.localPosition = Vector3.zero;
-        WhereToPlace.HoldingSomething = false;
+        WhereToPlace.RemoveIngredients(SnapPoint);
         PickedUp = true;
         PickedUpItem = WhereToPlace.HoldingObject;
         WhereToPlace.HoldingObject = null;
+
     }
     private void Place()
     {
-        if (PickedUp && WhereToPlace.HoldingSomething == false)
+        if (PickedUp)
         {
-            PickedUpItem.transform.parent = WhereToPlace.Snap.transform;
-            PickedUpItem.transform.localPosition = Vector3.zero;
-            WhereToPlace.HoldingSomething = true;
-            WhereToPlace.HoldingObject = PickedUpItem;
+            WhereToPlace.AcceptPlaceDown(PickedUpItem);
+            WhereToPlace.AddIngredient();
 
             PickedUp = false;
             PickedUpItem = null;

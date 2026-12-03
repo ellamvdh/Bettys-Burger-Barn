@@ -28,7 +28,6 @@ public class cook : Bord
                     cooking = true;
                 }
             }
-            
         }
         else
         {
@@ -43,8 +42,11 @@ public class cook : Bord
             CookBurger();
 
        }
-        
+    }
 
+    public override void AddIngredient()
+    {
+        
     }
 
     private void CookBurger()
@@ -67,11 +69,19 @@ public class cook : Bord
         fillImage.fillAmount = Mathf.Clamp01(timer / cookTime);
     }
 
-    
+    public override void RemoveIngredients(GameObject SnapPoint)
+    {
+        HoldingObject.transform.parent = SnapPoint.transform;
+        HoldingObject.transform.localPosition = Vector3.zero;
+        HoldingSomething = false;
+    }
 
-    
+    public override void AcceptPlaceDown(GameObject pickedUpItem)
+    {
+        pickedUpItem.transform.parent = Snap.transform;
+        pickedUpItem.transform.localPosition = Vector3.zero;
+        HoldingSomething = true;
+        HoldingObject = pickedUpItem;
+    }
 
-   
-
-    
 }

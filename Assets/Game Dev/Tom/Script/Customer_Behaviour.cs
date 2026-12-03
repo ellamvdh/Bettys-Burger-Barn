@@ -79,12 +79,12 @@ public class Customer_Behaviour : MonoBehaviour
             BurgerOrder();
         }
 
-        int order_Fries = Random.Range(0, 2);
+        //int order_Fries = Random.Range(0, 2);
 
-        if(order_Fries == 0)
-        {
-            chosen_Ingredients.Add("Fries");
-        }
+        //if(order_Fries == 0)
+        //{
+        //    chosen_Ingredients.Add("Fries");
+        //}
     }
 
     private void BurgerOrder()

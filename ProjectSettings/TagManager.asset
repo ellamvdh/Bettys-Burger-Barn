@@ -6,6 +6,8 @@ TagManager:
   tags:
   - burger
   - NPC
+  - Cheese
+  - Bun
   layers:
   - Default
   - TransparentFX
