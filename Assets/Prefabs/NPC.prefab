@@ -120,7 +120,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Customer_Behaviour
   set_Of_Orders:
   - {fileID: 11400000, guid: b0261b482b1f6e44194d72d938084d22, type: 2}
-  - {fileID: 11400000, guid: 9787a758ebedf9340b68394c4e2ad0df, type: 2}
   chosen_Ingredients: []
   table_Size: {fileID: 0}
 --- !u!114 &8932495441376444059

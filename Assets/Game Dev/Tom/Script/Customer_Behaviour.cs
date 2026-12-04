@@ -16,6 +16,9 @@ public class Customer_Behaviour : MonoBehaviour
 
     [SerializeField] private List<Orders> set_Of_Orders;
 
+    [SerializeField] private bool waitingForFood;
+    public bool WaitingForFood => waitingForFood;
+
 
     private enum chosen_Food_Order
     {
@@ -79,12 +82,48 @@ public class Customer_Behaviour : MonoBehaviour
             BurgerOrder();
         }
 
+        waitingForFood = true;
+
         //int order_Fries = Random.Range(0, 2);
 
         //if(order_Fries == 0)
         //{
         //    chosen_Ingredients.Add("Fries");
         //}
+    }
+
+     public bool Check_Order(Food_Holder_List holder)
+    {
+        List<string> remaining = new List<string>(chosen_Ingredients);
+
+        if (holder.ingredients.Count != remaining.Count)
+            return false;
+
+        foreach (GameObject item in holder.ingredients)
+        {
+            if (!remaining.Remove(item.tag))
+                return false;
+        }
+
+        // Everything matched and nothing is left over
+        return remaining.Count == 0;
+    }
+
+        public void Receive_Food(Food_Holder_List holder)
+    {
+        if (!waitingForFood) return;
+        waitingForFood = false;
+
+        if (Check_Order(holder))
+        {
+            StartCoroutine(IsEating());
+        }
+        else
+        {
+            //Fail function
+            Leave();
+            Debug.Log("Wrong Order");
+        }
     }
 
     private void BurgerOrder()
@@ -101,17 +140,23 @@ public class Customer_Behaviour : MonoBehaviour
         }
     }
 
+    private void Leave()
+{
+    npcSeatAssigner.LeaveSeat();
+    Destroy(gameObject);
+}
+
     private IEnumerator IsEating()
     {
-        float eating_duration = Random.Range(10, 25);
+        float eating_duration = Random.Range(5, 10);
 
         while(eating_duration > 0)
         {
             eating_duration -= Time.deltaTime;
             yield return new WaitForEndOfFrame();
+            Debug.Log("Eating");
         }
 
-        npcSeatAssigner.LeaveSeat();
-
+        Leave();
     }
 }
