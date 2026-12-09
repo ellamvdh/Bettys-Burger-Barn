@@ -27,7 +27,8 @@ public class Customer_Behaviour : MonoBehaviour
 
     private chosen_Food_Order food;
 
-    [SerializeField] private List<string> chosen_Ingredients;
+    [SerializeField] public List<string> chosen_Ingredients;
+    [SerializeField] public Orders chosen_Order;
 
     //When picking a table, the customer should get the component Table_Size from that object to choose its seat
     [SerializeField] private Table_Size table_Size;
@@ -136,6 +137,8 @@ public class Customer_Behaviour : MonoBehaviour
                 {
                     chosen_Ingredients.Add(set_Of_Orders[i].order_Ingredients[j]);
                 }
+
+                chosen_Order = set_Of_Orders[i];
             }
         }
     }
