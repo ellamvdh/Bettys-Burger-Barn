@@ -403,7 +403,7 @@ MonoBehaviour:
   interactableObject: {fileID: 0}
   canInteract: 0
   interactAction:
-    m_Name: 
+    m_Name: Interact
     m_Type: 0
     m_ExpectedControlType: 
     m_Id: 8ed75ce7-2c53-4b51-b7cd-fc76eb75051c
@@ -414,6 +414,8 @@ MonoBehaviour:
     m_Priority: 0
   SnapPoint: {fileID: 0}
   PickedUpItem: {fileID: 0}
+  npcInRange: {fileID: 0}
+  seatInRange: {fileID: 0}
   PickedUp: 0
   WhereToPlace: {fileID: 0}
   InteractButton: {fileID: 0}
@@ -1018,6 +1020,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2483103884618239807, guid: 4b5c8b081dec925498770a64b5a2594a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.088
+      objectReference: {fileID: 0}
+    - target: {fileID: 2483103884618239807, guid: 4b5c8b081dec925498770a64b5a2594a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.462
+      objectReference: {fileID: 0}
     - target: {fileID: 6293312025728261524, guid: 4b5c8b081dec925498770a64b5a2594a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -7.06
@@ -1062,6 +1072,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FoodStandFinal
       objectReference: {fileID: 0}
+    - target: {fileID: 8769575722572055062, guid: 4b5c8b081dec925498770a64b5a2594a, type: 3}
+      propertyPath: Food
+      value: 
+      objectReference: {fileID: 3030561553111868703, guid: 65e37811500110841b6c46f093d56df0, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1245,6 +1259,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 7240713787053940, guid: 9fdaea2ea924ffb4ebc95df93886cb73, type: 3}
+      propertyPath: food_Holder
+      value: 
+      objectReference: {fileID: 6819754133807003530, guid: cfeecb268ddb24f4e88f16d64f1cebdb, type: 3}
     - target: {fileID: 2175864593107143864, guid: 9fdaea2ea924ffb4ebc95df93886cb73, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.58
