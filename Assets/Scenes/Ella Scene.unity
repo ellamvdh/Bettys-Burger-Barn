@@ -155,6 +155,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2468052926396301883, guid: 4e81da62d3dd9c34987f0abee1ab26cc, type: 3}
   m_PrefabInstance: {fileID: 4353097986730731146}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &243657241 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8760110484433794441, guid: 9fdaea2ea924ffb4ebc95df93886cb73, type: 3}
+  m_PrefabInstance: {fileID: 4392824213710404930}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &432601623
 GameObject:
   m_ObjectHideFlags: 0
@@ -569,6 +574,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1102561071}
   - component: {fileID: 1102561070}
+  - component: {fileID: 1102561072}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -636,6 +642,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1102561072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1102561069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0e0b0fd35d594b448e1820bfec358e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::General_Game_Manager
+  current_Food_Holder: {fileID: 0}
+  Board: {fileID: 243657241}
 --- !u!1 &1815595064
 GameObject:
   m_ObjectHideFlags: 0
