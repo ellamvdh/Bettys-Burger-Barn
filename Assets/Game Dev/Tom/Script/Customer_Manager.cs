@@ -14,8 +14,14 @@ public class Customer_Manager : MonoBehaviour
 
     [SerializeField] private List<GameObject> total_Amount_Customers;
 
+    [SerializeField] private List<GameObject> total_Amount_Of_Orders;
+
+    [SerializeField] public List<GameObject> UI_Order_Sets;
+
     //Check if a Customer is in line
     private bool customer_In_Line;
+
+    [SerializeField] private GameObject order_Wall;
 
     private void Awake()
     {
@@ -64,5 +70,10 @@ public class Customer_Manager : MonoBehaviour
         new_Customer.transform.SetParent(null);
 
         yield return null;
+    }
+
+    public void SetOrderOnWall(GameObject ui_Order)
+    {
+        Instantiate(ui_Order, order_Wall.transform);
     }
 }

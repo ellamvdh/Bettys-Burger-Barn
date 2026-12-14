@@ -9,6 +9,7 @@ public class TrashCan : Bord
         HoldingSomething = false;
         HoldingObject = null;
         General_Game_Manager.Instance.current_Food_Holder = null;
+        Destroy(pickedUpItem);
     }
 
     public override void AddIngredient()

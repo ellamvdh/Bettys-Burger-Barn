@@ -201,6 +201,16 @@ public class PlayerMovement : MonoBehaviour
     //Interact with the object if A is pressed and the player is in range of the object.
     private void Interact(InputAction.CallbackContext context)
     {
+        if (PickedUp && PickedUpItem != null && npcInRange != null)
+        {
+            Customer_Behaviour customer = npcInRange.GetComponent<Customer_Behaviour>();
+            if (customer != null && customer.WaitingForFood)
+            {
+                DeliverFood(customer);
+                return;
+            }
+        }
+
         if (pickupstate == PickUpState.CanPickUp && WhereToPlace.HoldingSomething == true && PickedUpItem == null)
         {
             PickUp();
@@ -224,6 +234,23 @@ public class PlayerMovement : MonoBehaviour
             seatInRange.ConfirmSeat();
         }
     }
+
+    private void DeliverFood(Customer_Behaviour customer)
+{
+    Food_Holder_List holder = PickedUpItem.GetComponentInChildren<Food_Holder_List>();
+
+    if (holder == null)
+    {
+        Debug.LogWarning("No Food_Holder_List found on " + PickedUpItem.name, PickedUpItem);
+        return;
+    }
+
+    customer.Receive_Food(holder);
+
+    Destroy(PickedUpItem);
+    PickedUpItem = null;
+    PickedUp = false;
+}
 
     private void PickUp()
     {
