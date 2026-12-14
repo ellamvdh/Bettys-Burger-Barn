@@ -44,7 +44,7 @@ public class Customer_Manager : MonoBehaviour
     {
         customer_In_Line = false;
 
-        if(total_Amount_Customers.Count < 6)
+        if(total_Amount_Customers.Count < 10)
         {
             StartCoroutine(Customer_Spawn_Countdown());
         }

@@ -6,6 +6,7 @@ public class NPCSeatAssigner : MonoBehaviour
     public UnityEvent onSeatAssigned;
     public UnityEvent onNoSeatAvailable;
     public UnityEvent onSeated;
+    public UnityEvent onLeft;
 
     Seat currentSeat;
 
@@ -33,6 +34,17 @@ public class NPCSeatAssigner : MonoBehaviour
         transform.rotation = currentSeat.sitPoint.rotation;
 
         onSeated.Invoke();
+    }
+
+    // call this when the customer is done eating
+    public void FinishAndLeave()
+    {
+        if (currentSeat == null) return;
+
+        currentSeat.MakeDirty();
+
+        LeaveSeat();
+        onLeft.Invoke();
     }
 
     public void LeaveSeat()

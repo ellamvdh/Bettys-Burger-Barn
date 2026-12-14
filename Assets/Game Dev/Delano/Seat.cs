@@ -5,14 +5,22 @@ public class Seat : MonoBehaviour
     public Transform sitPoint;
     public Renderer seatRenderer;
     public Color reservedColor = Color.yellow;
+    public GameObject dirtyVisual; // dirty plate, crumbs, etc. for this spot
 
     GameObject occupant;
     Color normalColor;
     bool seated;
+    bool isDirty;
 
+    // a dirty seat can't be given out until it's cleaned
     public bool IsTaken
     {
-        get { return occupant != null; }
+        get { return occupant != null || isDirty; }
+    }
+
+    public bool IsDirty
+    {
+        get { return isDirty; }
     }
 
     void Awake()
@@ -21,18 +29,19 @@ public class Seat : MonoBehaviour
         if (sitPoint == null) sitPoint = transform;
 
         normalColor = seatRenderer.material.color;
+        dirtyVisual.SetActive(false);
     }
 
     public bool TryReserve(GameObject npc)
     {
-        if (occupant != null) return false;
+        if (IsTaken) return false;
 
         occupant = npc;
         seatRenderer.material.color = reservedColor;
         return true;
     }
 
-    // the player (server) calls this when they interact with the seat
+    // the player (server) calls this to seat the waiting NPC
     public void ConfirmSeat()
     {
         if (occupant == null || seated) return;
@@ -49,6 +58,21 @@ public class Seat : MonoBehaviour
         occupant = null;
         seated = false;
         seatRenderer.material.color = normalColor;
+    }
+
+    public void MakeDirty()
+    {
+        isDirty = true;
+        dirtyVisual.SetActive(true);
+    }
+
+    // the player (server) calls this to clean the spot
+    public void Clean()
+    {
+        if (!isDirty) return;
+
+        isDirty = false;
+        dirtyVisual.SetActive(false);
     }
 
     void OnDrawGizmos()

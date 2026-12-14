@@ -30,11 +30,10 @@ public class Customer_Behaviour : MonoBehaviour
     [SerializeField] public List<string> chosen_Ingredients;
     [SerializeField] public Orders chosen_Order;
 
-    //When picking a table, the customer should get the component Table_Size from that object to choose its seat
+
     [SerializeField] private Table_Size table_Size;
 
 
-    //The Customer sits down at chosen table
     public void Sit_Action()
     {
         //table_Size.Chose_Seat(gameObject);
@@ -55,7 +54,6 @@ public class Customer_Behaviour : MonoBehaviour
     {
         float pick_Order_Duration = Random.Range(5, 10);
 
-        //Wait for Customer to choose its order
         while(pick_Order_Duration > 0)
         {
             pick_Order_Duration -= Time.deltaTime;
@@ -81,7 +79,7 @@ public class Customer_Behaviour : MonoBehaviour
         if(food == chosen_Food_Order.Burger)
         {
             BurgerOrder();
-            Customer_Manager.Instance.SetOrderOnWall(Customer_Manager.Instance.UI_Order_Sets[0]);
+            //Customer_Manager.Instance.SetOrderOnWall(Customer_Manager.Instance.UI_Order_Sets[0]);
         }
 
         waitingForFood = true;
@@ -107,7 +105,6 @@ public class Customer_Behaviour : MonoBehaviour
                 return false;
         }
 
-        // Everything matched and nothing is left over
         return remaining.Count == 0;
     }
 
@@ -126,6 +123,20 @@ public class Customer_Behaviour : MonoBehaviour
             Leave();
             Debug.Log("Wrong Order");
         }
+    }
+
+    // Debug: rzight-click the component header in Play mode and pick this to skip the chef
+    [ContextMenu("Debug: Give Correct Food")]
+    private void Debug_Give_Food()
+    {
+        if (!waitingForFood)
+        {
+            Debug.Log("Customer isn't waiting for food yet");
+            return;
+        }
+
+        waitingForFood = false;
+        StartCoroutine(IsEating());
     }
 
     private void BurgerOrder()
@@ -161,6 +172,8 @@ public class Customer_Behaviour : MonoBehaviour
             Debug.Log("Eating");
         }
 
-        Leave();
+        // done eating, leave the seat dirty for the server to clean
+        npcSeatAssigner.FinishAndLeave();
+        Destroy(gameObject);
     }
 }

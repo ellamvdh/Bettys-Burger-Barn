@@ -231,7 +231,14 @@ public class PlayerMovement : MonoBehaviour
 
         if (seatInRange != null)
         {
+        if (seatInRange.IsDirty)
+        {
+            if (!PickedUp) seatInRange.Clean();
+        }
+        else
+        {
             seatInRange.ConfirmSeat();
+        }
         }
     }
 
