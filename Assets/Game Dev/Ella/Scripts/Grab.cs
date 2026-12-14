@@ -5,7 +5,7 @@ using UnityEngine;
 public class Grab : MonoBehaviour, Interactable
 {
     [SerializeField] private GameObject Food;
-    [SerializeField] private List<GameObject> FoodList;
+    //[SerializeField] private List<GameObject> FoodList;
 
     // Wordt afgevuurd zodra er een ingredient gekozen is
     public event Action<GameObject> OnIngredientChosen;
@@ -20,7 +20,7 @@ public class Grab : MonoBehaviour, Interactable
   
     public void ChooseIngredient(int index)
     {
-        Food = FoodList[index];
+        //Food = FoodList[index];
         OnIngredientChosen?.Invoke(Food);
         
     }
