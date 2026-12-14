@@ -7,6 +7,7 @@ public class General_Game_Manager : MonoBehaviour
     public GameObject current_Food_Holder;
 
     public GameObject Board;
+    public int score = 0;
 
     private void Awake()
     {

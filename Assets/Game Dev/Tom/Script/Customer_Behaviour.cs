@@ -115,11 +115,13 @@ public class Customer_Behaviour : MonoBehaviour
 
         if (Check_Order(holder))
         {
+            General_Game_Manager.Instance.score += 5;
             StartCoroutine(IsEating());
         }
         else
         {
             //Fail function
+            General_Game_Manager.Instance.score -= 3;
             Leave();
             Debug.Log("Wrong Order");
         }
