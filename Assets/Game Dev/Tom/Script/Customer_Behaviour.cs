@@ -81,6 +81,7 @@ public class Customer_Behaviour : MonoBehaviour
         if(food == chosen_Food_Order.Burger)
         {
             BurgerOrder();
+            Customer_Manager.Instance.SetOrderOnWall(Customer_Manager.Instance.UI_Order_Sets[0]);
         }
 
         waitingForFood = true;
