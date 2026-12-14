@@ -116,6 +116,7 @@ public class Customer_Behaviour : MonoBehaviour
         if (Check_Order(holder))
         {
             General_Game_Manager.Instance.score += 5;
+            General_Game_Manager.Instance.HappyCustomers++;
             StartCoroutine(IsEating());
         }
         else
