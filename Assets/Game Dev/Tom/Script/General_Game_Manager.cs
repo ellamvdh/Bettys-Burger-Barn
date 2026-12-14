@@ -8,6 +8,7 @@ public class General_Game_Manager : MonoBehaviour
 
     public GameObject Board;
     public int score = 0;
+    public int AngryCustomers = 0;
 
     private void Awake()
     {
@@ -21,5 +22,15 @@ public class General_Game_Manager : MonoBehaviour
         }
     }
 
-    
+
+    private void Update()
+    {
+
+        //if too many angry customers
+        if(AngryCustomers == 3)
+        {
+            UnityEditor.EditorApplication.isPlaying = false;
+        }
+    }
+
 }

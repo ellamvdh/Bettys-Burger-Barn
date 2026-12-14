@@ -16352,6 +16352,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::General_Game_Manager
   current_Food_Holder: {fileID: 0}
   Board: {fileID: 289701854}
+  score: 0
+  AngryCustomers: 0
 --- !u!1001 &1314772847
 PrefabInstance:
   m_ObjectHideFlags: 0
