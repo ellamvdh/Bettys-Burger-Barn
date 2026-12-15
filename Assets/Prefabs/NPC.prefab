@@ -120,7 +120,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Customer_Behaviour
   set_Of_Orders:
   - {fileID: 11400000, guid: b0261b482b1f6e44194d72d938084d22, type: 2}
+  waitingForFood: 0
   chosen_Ingredients: []
+  chosen_Order: {fileID: 0}
   table_Size: {fileID: 0}
 --- !u!114 &8932495441376444059
 MonoBehaviour:
@@ -155,3 +157,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  onLeft:
+    m_PersistentCalls:
+      m_Calls: []
