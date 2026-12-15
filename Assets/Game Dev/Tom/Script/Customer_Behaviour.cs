@@ -22,7 +22,8 @@ public class Customer_Behaviour : MonoBehaviour
 
     private enum chosen_Food_Order
     {
-        Burger
+        Burger /*,
+        Burger_Fries*/
     }
 
     private chosen_Food_Order food;
@@ -76,10 +77,16 @@ public class Customer_Behaviour : MonoBehaviour
 
         food = (chosen_Food_Order)chosen_Order;
 
-        if(food == chosen_Food_Order.Burger)
+        switch (food)
         {
-            BurgerOrder();
-            //Customer_Manager.Instance.SetOrderOnWall(Customer_Manager.Instance.UI_Order_Sets[0]);
+            case chosen_Food_Order.Burger:
+                Burger_Order();
+                //Customer_Manager.Instance.SetOrderOnWall(Customer_Manager.Instance.UI_Order_Sets[0]);
+                break;
+
+            //case chosen_Food_Order.Burger_Fries:
+            //    Burger_Fries_Order();
+            //    break;
         }
 
         waitingForFood = true;
@@ -139,11 +146,27 @@ public class Customer_Behaviour : MonoBehaviour
         StartCoroutine(IsEating());
     }
 
-    private void BurgerOrder()
+    private void Burger_Order()
     {
         for (int i = 0; i < set_Of_Orders.Count; i++)
         {
             if (set_Of_Orders[i].name == "BurgerIngredients")
+            {
+                for (int j = 0; j < set_Of_Orders[i].order_Ingredients.Count; j++)
+                {
+                    chosen_Ingredients.Add(set_Of_Orders[i].order_Ingredients[j]);
+                }
+
+                chosen_Order = set_Of_Orders[i];
+            }
+        }
+    }
+
+    private void Burger_Fries_Order()
+    {
+        for (int i = 0; i < set_Of_Orders.Count; i++)
+        {
+            if (set_Of_Orders[i].name == "Burger&FriesIngredients")
             {
                 for (int j = 0; j < set_Of_Orders[i].order_Ingredients.Count; j++)
                 {

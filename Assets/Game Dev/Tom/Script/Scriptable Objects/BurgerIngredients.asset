@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Orders
   order_Ingredients:
   - Bun
-  - burger
+  - CookedBurger
   - Cheese
+  order: {fileID: 0}
