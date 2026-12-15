@@ -53,8 +53,8 @@
                     "name": "2D Vector",
                     "id": "d90ee8ea-23ed-49b3-966f-eefd91914b43",
                     "path": "2DVector",
-                    "interactions": "",
-                    "processors": "",
+                    "interactions": "Hold",
+                    "processors": "NormalizeVector2",
                     "groups": "",
                     "action": "Walking",
                     "isComposite": true,
@@ -125,6 +125,17 @@
                     "action": "interact",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d6e6aafd-7982-48ee-9d1c-b75a4e3f5623",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
@@ -169,6 +180,17 @@
                     "name": "",
                     "id": "7982c404-5b5b-4c6c-a330-5abc114956c9",
                     "path": "<XInputController>/buttonSouth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "confirm",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "fecbedfe-8e1a-40df-9993-c3d4a7d4b526",
+                    "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

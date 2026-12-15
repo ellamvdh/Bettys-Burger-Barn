@@ -17331,7 +17331,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6828ad8da41ebb43b7982fe9846c5c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoleDebug
-  roleToTest: 1
+  roleToTest: 0
 --- !u!4 &1412373327
 Transform:
   m_ObjectHideFlags: 0
@@ -26359,7 +26359,7 @@ PrefabInstance:
     - target: {fileID: 4553767372604930280, guid: 5cf3b6a4336c93b42a6ba4e590d39b50, type: 3}
       propertyPath: InteractButton
       value: 
-      objectReference: {fileID: 974715802564127817, guid: 8267a97d01e21ab4fb29f6a0eed66249, type: 3}
+      objectReference: {fileID: 974715802564127817, guid: bc23505873f3a5343990f93eef9320d9, type: 3}
     - target: {fileID: 4553767372604930280, guid: 5cf3b6a4336c93b42a6ba4e590d39b50, type: 3}
       propertyPath: playerControls
       value: 
