@@ -24,19 +24,13 @@ public class RoleAssigner : MonoBehaviour
 
         if (pad != null)
         {
-            controls.devices = new InputDevice[] { pad };
+            controls.devices = new InputDevice[] { pad,  Keyboard.current };
             map.Enable();
         }
         else
         {
             map.Disable();
         }
-    }
-
-    private void Update()
-    {
-        var walk = controls.FindAction("Walking");
-        Vector2 v = walk.ReadValue<Vector2>();
     }
     
     private void OnDestroy()
