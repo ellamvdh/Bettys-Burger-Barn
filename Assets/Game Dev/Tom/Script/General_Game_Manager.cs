@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading;
 using TMPro;
 using UnityEngine;
@@ -11,13 +12,18 @@ public class General_Game_Manager : MonoBehaviour
     public GameObject Board;
     public int score = 0;
     public int AngryCustomers = 0;
+    public int MaxAngryCustomers = 3;
     public int AmountOfCutsomers = 10;
     public int HappyCustomers = 0;
     [SerializeField] private TextMeshProUGUI TimerText;
 
     public float DayTime = 600;
     [SerializeField] private float timer;
-    
+
+    [SerializeField] Transform AngryTransform;
+    [SerializeField] GameObject AngryPrefab;
+    [SerializeField] List<GameObject> AngryPeople;
+
 
     private void Awake()
     {
@@ -31,6 +37,18 @@ public class General_Game_Manager : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        int Xpos = 0;
+        for(int i = 0; i < MaxAngryCustomers; i++)
+        {
+            GameObject Ui =Instantiate(AngryPrefab, AngryTransform);
+            AngryPeople.Add(Ui);
+            Ui.transform.position = new Vector3((float)Xpos + 50f, +50f, Ui.transform.position.z);
+
+            Xpos += 100;
+        }
+    }
 
     private void Update()
     {
@@ -44,7 +62,7 @@ public class General_Game_Manager : MonoBehaviour
 
         TimerText.text = time1 + " : " + time2.ToString("00");
         //if too many angry customers
-        if (AngryCustomers == 3)
+        if (AngryCustomers == MaxAngryCustomers)
         {
             UnityEditor.EditorApplication.isPlaying = false;
         }

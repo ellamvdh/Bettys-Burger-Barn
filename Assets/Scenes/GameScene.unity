@@ -7424,6 +7424,7 @@ RectTransform:
   - {fileID: 1086281974}
   - {fileID: 126969703}
   - {fileID: 679028674}
+  - {fileID: 1529067067}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -16316,11 +16317,15 @@ MonoBehaviour:
   Board: {fileID: 289701854}
   score: 0
   AngryCustomers: 0
+  MaxAngryCustomers: 3
   AmountOfCutsomers: 10
   HappyCustomers: 0
   TimerText: {fileID: 1766210938}
   DayTime: 600
   timer: 0
+  AngryTransform: {fileID: 1529067067}
+  AngryPrefab: {fileID: 1419587544698818612, guid: 4f74c33faa7d0bb4abfcd86048ac6063, type: 3}
+  AngryPeople: []
 --- !u!1001 &1308439233
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19750,6 +19755,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 781359849315251904, guid: 6ce53bf220d08344687fa6f3fde86085, type: 3}
   m_PrefabInstance: {fileID: 1528686847}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1529067066
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1529067067}
+  m_Layer: 0
+  m_Name: Angry Customers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1529067067
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1529067066}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -792, y: -407, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 640475308}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1534111603
 PrefabInstance:
   m_ObjectHideFlags: 0
