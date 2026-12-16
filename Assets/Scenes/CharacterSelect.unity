@@ -241,7 +241,7 @@ MonoBehaviour:
   p1Text: {fileID: 1398394413}
   p2Text: {fileID: 1756229608}
   startPrompt: {fileID: 1211799607}
-  gameSceneName: Delano Gamescene
+  gameSceneName: GameScene
   mainMenuSceneName: MainMenu
 --- !u!1 &1017409410
 GameObject:
