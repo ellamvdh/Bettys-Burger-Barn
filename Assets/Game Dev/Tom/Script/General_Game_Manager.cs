@@ -1,3 +1,5 @@
+using System.Threading;
+using TMPro;
 using UnityEngine;
 
 public class General_Game_Manager : MonoBehaviour
@@ -11,6 +13,7 @@ public class General_Game_Manager : MonoBehaviour
     public int AngryCustomers = 0;
     public int AmountOfCutsomers = 10;
     public int HappyCustomers = 0;
+    [SerializeField] private TextMeshProUGUI TimerText;
 
     public float DayTime = 600;
     [SerializeField] private float timer;
@@ -32,8 +35,16 @@ public class General_Game_Manager : MonoBehaviour
     private void Update()
     {
         timer += Time.deltaTime;
+
+       
+        int resterend = Mathf.Max(0, Mathf.CeilToInt(DayTime - timer));
+
+        int time1 = resterend / 60; // minuten
+        int time2 = resterend % 60; // seconden
+
+        TimerText.text = time1 + " : " + time2.ToString("00");
         //if too many angry customers
-        if(AngryCustomers == 3)
+        if (AngryCustomers == 3)
         {
             UnityEditor.EditorApplication.isPlaying = false;
         }
