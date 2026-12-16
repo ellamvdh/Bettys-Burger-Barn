@@ -1,25 +1,28 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class General_Game_Manager : MonoBehaviour
 {
     public static General_Game_Manager Instance;
 
     public GameObject current_Food_Holder;
-
     public GameObject Board;
+
+    [Header("Score")]
     public int score = 0;
+    public int HappyCustomers = 0;
+    public float DayTime = 600;
+    [SerializeField] private float timer;
+    [SerializeField] private TextMeshProUGUI TimerText;
+
+    [Header("Angry Customers")]
     public int AngryCustomers = 0;
     public int MaxAngryCustomers = 3;
     public int AmountOfCutsomers = 10;
-    public int HappyCustomers = 0;
-    [SerializeField] private TextMeshProUGUI TimerText;
-
-    public float DayTime = 600;
-    [SerializeField] private float timer;
-
     [SerializeField] Transform AngryTransform;
     [SerializeField] GameObject AngryPrefab;
     [SerializeField] List<GameObject> AngryPeople;
@@ -50,6 +53,13 @@ public class General_Game_Manager : MonoBehaviour
         }
     }
 
+   public void BreakTheHeart()
+    {
+        //Get the last heart.
+        Image wow =  AngryPeople[AngryPeople.Count - 1].GetComponent<Image>();
+        wow.color = Color.red;
+        AngryPeople.Remove(AngryPeople[AngryPeople.Count - 1]);
+    }
     private void Update()
     {
         timer += Time.deltaTime;
