@@ -11,7 +11,14 @@ public class MenuController : MonoBehaviour
 
     [Header("Default Select")]
     [SerializeField] private GameObject firstMainMenuButton;
-    [SerializeField] private GameObject firstSettingsElement;  
+    [SerializeField] private GameObject firstSettingsElement;
+
+    [Header("Input (Controls_Chef)")]
+    [SerializeField] private InputActionReference cancelAction;  
+    private void OnEnable()
+    {
+        cancelAction.action.Enable();
+    }
 
     private void Start()
     {
@@ -24,8 +31,7 @@ public class MenuController : MonoBehaviour
     private void Update()
     {
         if (settingsPanel.activeSelf &&
-            Gamepad.current != null &&
-            Gamepad.current.buttonEast.wasPressedThisFrame)
+            cancelAction.action.WasPressedThisFrame())
         {
             ShowMainMenu();
         }

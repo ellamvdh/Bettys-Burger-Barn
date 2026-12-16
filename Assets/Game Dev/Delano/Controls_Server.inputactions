@@ -4,12 +4,12 @@
     "maps": [
         {
             "name": "Xbox Controller",
-            "id": "80e0a274-9963-4b21-86f9-db46f461141f",
+            "id": "58b9ad7d-44ed-4fff-93a3-9ece46f45de2",
             "actions": [
                 {
                     "name": "Walking",
                     "type": "Value",
-                    "id": "e70da547-8c83-4e4a-b768-a390f12037f0",
+                    "id": "f1e8a011-cd81-4e2d-a90c-a4b8fa62c9df",
                     "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
@@ -19,7 +19,7 @@
                 {
                     "name": "Rotating",
                     "type": "Value",
-                    "id": "9406d20f-c228-4bd7-9de0-bfe3af1896ef",
+                    "id": "ce3609d3-69b6-4516-acd8-94edbfa80fb0",
                     "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
@@ -29,7 +29,17 @@
                 {
                     "name": "interact",
                     "type": "Button",
-                    "id": "bc49ab2d-083f-4cca-a84f-c3252d4165b4",
+                    "id": "7d422ac3-a7c9-49b7-9f1b-bc3750445efd",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "pause",
+                    "type": "Button",
+                    "id": "c56bf42b-d58e-47b9-84a0-57648220fbcf",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -40,7 +50,7 @@
             "bindings": [
                 {
                     "name": "",
-                    "id": "a0568775-772e-4ef8-98d9-6b88158ecd7c",
+                    "id": "d5b6c713-196e-467b-952f-eebb17c6aaf8",
                     "path": "<XInputController>/leftStick",
                     "interactions": "",
                     "processors": "",
@@ -51,10 +61,10 @@
                 },
                 {
                     "name": "2D Vector",
-                    "id": "5ca6e42f-1cfe-49be-9e30-9c28ff954255",
+                    "id": "0e8a3c17-1145-4c33-b559-e9a782b38844",
                     "path": "2DVector",
-                    "interactions": "",
-                    "processors": "",
+                    "interactions": "Hold",
+                    "processors": "NormalizeVector2",
                     "groups": "",
                     "action": "Walking",
                     "isComposite": true,
@@ -62,8 +72,8 @@
                 },
                 {
                     "name": "up",
-                    "id": "fcbec5c8-f527-4b47-877d-7b505927fdc4",
-                    "path": "<Keyboard>/upArrow",
+                    "id": "8864b255-aa9a-4c1b-9018-7e2843b3a906",
+                    "path": "<Keyboard>/w",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -73,8 +83,8 @@
                 },
                 {
                     "name": "down",
-                    "id": "3a34b1be-c827-4225-ab88-643d09d6731c",
-                    "path": "<Keyboard>/downArrow",
+                    "id": "89a59f65-2f57-489b-866b-9d5be2993c69",
+                    "path": "<Keyboard>/s",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -84,8 +94,8 @@
                 },
                 {
                     "name": "left",
-                    "id": "7d50fd52-a0f9-46dc-8ae6-9d407e31e2c9",
-                    "path": "<Keyboard>/leftArrow",
+                    "id": "8e17b5d8-5125-4396-aefe-83552a93b76c",
+                    "path": "<Keyboard>/a",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -95,8 +105,8 @@
                 },
                 {
                     "name": "right",
-                    "id": "cb831ce1-b814-4c0e-b8a2-4eb554a7fa5c",
-                    "path": "<Keyboard>/rightArrow",
+                    "id": "1e0490f2-9cd9-492f-aeef-f7a228d181d9",
+                    "path": "<Keyboard>/d",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -106,7 +116,7 @@
                 },
                 {
                     "name": "",
-                    "id": "27331bd8-c782-4fdc-84c9-d6e0f1fa9ddb",
+                    "id": "b47b6664-0195-4773-8510-2964c1350261",
                     "path": "<XInputController>/leftStick",
                     "interactions": "",
                     "processors": "",
@@ -117,7 +127,7 @@
                 },
                 {
                     "name": "",
-                    "id": "b2cd3061-91e0-45c0-bae0-64cf21fc5244",
+                    "id": "7397ef27-8e5c-453c-acaa-1c5c662e69f8",
                     "path": "<XInputController>/buttonSouth",
                     "interactions": "",
                     "processors": "",
@@ -128,12 +138,226 @@
                 },
                 {
                     "name": "",
-                    "id": "539c7903-ddd9-47b5-bae9-a0ab0eaea994",
-                    "path": "<Keyboard>/shift",
+                    "id": "863c6939-0b2d-4ef8-8427-c8b9bce3d723",
+                    "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1035a6ad-2c0b-4154-b0cb-6c385937e711",
+                    "path": "<XInputController>/start",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c0a20fce-e7a4-4552-9270-3a34ece3da64",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "ui",
+            "id": "95f67269-e915-43d7-8028-11ddcc7655c3",
+            "actions": [
+                {
+                    "name": "navigate",
+                    "type": "Value",
+                    "id": "5a572087-f876-4bab-a91b-40b256048da4",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
+                    "name": "confirm",
+                    "type": "Button",
+                    "id": "0e2f5e13-96da-481c-ae48-082c5d5d2f39",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "cancel",
+                    "type": "Button",
+                    "id": "829614e9-7441-4126-b2e6-cc60d9b55ed7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "5083e53c-ed22-4af8-ad73-89e30ae44e34",
+                    "path": "<XInputController>/rightStick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "navigate",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b7db9ee8-60d8-4827-9653-fa76ccf1fe64",
+                    "path": "<XInputController>/buttonSouth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "confirm",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6c6d34e6-c9d4-469b-a10f-6cf4f340b06c",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "confirm",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c7d41730-6d9c-4048-8cb3-1b42f11d8c06",
+                    "path": "<XInputController>/leftStick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "navigate",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "35ce8a76-c1ad-4652-9dd2-ebc1adac9ea2",
+                    "path": "<XInputController>/dpad",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "navigate",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "Arrow Keys",
+                    "id": "29f3be0a-325b-490d-b320-f1f809bd7e27",
+                    "path": "2DVector",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "navigate",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "up",
+                    "id": "d1ef4ff3-8227-40a8-a86d-f727f4b9bcfd",
+                    "path": "<Keyboard>/upArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "navigate",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "down",
+                    "id": "71ce532d-2d6c-4b40-aecd-665c83306017",
+                    "path": "<Keyboard>/downArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "navigate",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "left",
+                    "id": "c51aef05-bc3f-4871-a07c-6e3168b66665",
+                    "path": "<Keyboard>/leftArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "navigate",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "right",
+                    "id": "706910bb-9741-4d23-9a2d-2e69271502d3",
+                    "path": "<Keyboard>/rightArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "navigate",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "cfbd76d6-14a5-4b7b-8378-d5713fda377b",
+                    "path": "<Keyboard>/enter",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "confirm",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "fd35c042-4b8f-4f44-a145-4a5e7d7b0b06",
+                    "path": "<XInputController>/buttonEast",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "cancel",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "30b7bc00-62f8-4831-9508-5d68c2360e6b",
+                    "path": "<XInputController>/start",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "cancel",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "be5c5407-9999-4c16-86e4-b64ad1dc1bd4",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "cancel",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
