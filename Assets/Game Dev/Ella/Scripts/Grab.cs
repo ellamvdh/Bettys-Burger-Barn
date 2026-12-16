@@ -22,7 +22,7 @@ public class Grab : MonoBehaviour, Interactable
     {
         //Food = FoodList[index];
         OnIngredientChosen?.Invoke(Food);
-        
+        Debug.Log("test");
     }
 
 

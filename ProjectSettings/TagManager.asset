@@ -8,6 +8,7 @@ TagManager:
   - NPC
   - Cheese
   - Bun
+  - CookedBurger
   layers:
   - Default
   - TransparentFX
