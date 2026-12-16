@@ -55,7 +55,6 @@ public class General_Game_Manager : MonoBehaviour
 
    public void BreakTheHeart()
     {
-        //Get the last heart.
         Image wow =  AngryPeople[AngryPeople.Count - 1].GetComponent<Image>();
         wow.color = Color.red;
         AngryPeople.Remove(AngryPeople[AngryPeople.Count - 1]);
