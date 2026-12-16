@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: MainMusic
   m_EditorClassIdentifier: Assembly-CSharp::MusicTrack
   clip: {fileID: 8300000, guid: c5741f308ff601b48bc5e864054cf0a4, type: 3}
-  volume: 1
+  volume: 0.5
   loop: 1
