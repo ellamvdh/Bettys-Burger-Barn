@@ -18,7 +18,6 @@ public class Food_Holder_List : MonoBehaviour
                 
             }
             
-            
         }
     }
 }
