@@ -3,19 +3,18 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
+// Pause menu = the settings panel. Pausing opens it, cancel closes it and resumes.
 public class PauseMenuController : MonoBehaviour
 {
-    [Header("Panels")]
-    [SerializeField] private GameObject pausePanel;
+    [Header("Panel")]
     [SerializeField] private GameObject settingsPanel;
 
     [Header("Default Select")]
-    [SerializeField] private GameObject firstPauseButton;
     [SerializeField] private GameObject firstSettingsElement;
 
-    [Header("Input (Controls_Chef)")]
-    [SerializeField] private InputActionReference pauseAction;   
-    [SerializeField] private InputActionReference cancelAction;
+    [Header("Input ()")]
+    [SerializeField] private InputActionReference[] pauseActions;   // e.g. Controls_Chef: Xbox Controller/pause
+    [SerializeField] private InputActionReference[] cancelActions;  // e.g. Controls_Chef: ui/cancel
 
     [Header("Scenes")]
     [SerializeField] private string mainMenuSceneName = "MainMenu";
@@ -24,13 +23,12 @@ public class PauseMenuController : MonoBehaviour
 
     private void OnEnable()
     {
-        pauseAction.action.Enable();
-        cancelAction.action.Enable();
+        EnableAll(pauseActions);
+        EnableAll(cancelActions);
     }
 
     private void Start()
     {
-        pausePanel.SetActive(false);
         settingsPanel.SetActive(false);
         IsPaused = false;
     }
@@ -39,14 +37,11 @@ public class PauseMenuController : MonoBehaviour
     {
         if (!IsPaused)
         {
-            if (pauseAction.action.WasPressedThisFrame()) Pause();
-            return;
+            if (AnyPressed(pauseActions)) Pause();
         }
-
-        if (cancelAction.action.WasPressedThisFrame())
+        else if (AnyPressed(cancelActions))   // B / Start / Esc from either player
         {
-            if (settingsPanel.activeSelf) ShowPausePanel(); 
-            else Resume();                                  
+            Resume();
         }
     }
 
@@ -54,32 +49,18 @@ public class PauseMenuController : MonoBehaviour
     {
         IsPaused = true;
         Time.timeScale = 0f;
-        AudioListener.pause = true;
-        ShowPausePanel();
+        //AudioListener.pause = true;
+        settingsPanel.SetActive(true);
+        Select(firstSettingsElement);
     }
 
     public void Resume()
     {
         IsPaused = false;
         Time.timeScale = 1f;
-        AudioListener.pause = false;
-        pausePanel.SetActive(false);
+        //AudioListener.pause = false;
         settingsPanel.SetActive(false);
         EventSystem.current.SetSelectedGameObject(null);
-    }
-
-    public void OpenSettings()
-    {
-        pausePanel.SetActive(false);
-        settingsPanel.SetActive(true);
-        Select(firstSettingsElement);
-    }
-
-    public void ShowPausePanel()
-    {
-        settingsPanel.SetActive(false);
-        pausePanel.SetActive(true);
-        Select(firstPauseButton);
     }
 
     public void QuitToMainMenu()
@@ -88,6 +69,24 @@ public class PauseMenuController : MonoBehaviour
         AudioListener.pause = false;
         IsPaused = false;
         SceneManager.LoadScene(mainMenuSceneName);
+    }
+
+    private void EnableAll(InputActionReference[] refs)
+    {
+        if (refs == null) return;
+        foreach (var r in refs)
+        {
+            if (r == null) Debug.LogWarning($"{name}: an empty slot in the input action list.", this);
+            else r.action.Enable();
+        }
+    }
+
+    private static bool AnyPressed(InputActionReference[] refs)
+    {
+        if (refs == null) return false;
+        foreach (var r in refs)
+            if (r != null && r.action.WasPressedThisFrame()) return true;
+        return false;
     }
 
     private void Select(GameObject target)
