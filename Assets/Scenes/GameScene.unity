@@ -11976,13 +11976,17 @@ PrefabInstance:
       propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.size
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1772783765948784868, guid: 25433a0eca42d784bbf0829bbe350080, type: 3}
+      propertyPath: m_Color.a
+      value: 0.5019608
+      objectReference: {fileID: 0}
     - target: {fileID: 2401274378667588980, guid: 25433a0eca42d784bbf0829bbe350080, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2401274378667588980, guid: 25433a0eca42d784bbf0829bbe350080, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3326415892653293382, guid: 25433a0eca42d784bbf0829bbe350080, type: 3}
       propertyPath: m_AnchorMax.x
@@ -11998,11 +12002,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3671971496161386394, guid: 25433a0eca42d784bbf0829bbe350080, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3671971496161386394, guid: 25433a0eca42d784bbf0829bbe350080, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6011078493921970189, guid: 25433a0eca42d784bbf0829bbe350080, type: 3}
       propertyPath: m_Name

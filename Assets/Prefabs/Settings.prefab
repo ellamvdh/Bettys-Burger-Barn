@@ -121,6 +121,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2211572523770119834}
   - component: {fileID: 7036539606039800674}
+  - component: {fileID: 7904319899155378537}
   m_Layer: 5
   m_Name: MusicSlider
   m_TagString: Untagged
@@ -169,7 +170,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 1655812082400559357}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 3
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
@@ -201,6 +202,28 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!95 &7904319899155378537
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 349872583125581565}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b4595fedac8949f4d89d1bb40d096721, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 2
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &573301606776267124
 GameObject:
   m_ObjectHideFlags: 0
@@ -303,8 +326,8 @@ RectTransform:
   m_GameObject: {fileID: 1048030870977821881}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 5550621963483577073}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -549,6 +572,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7752539707761028022}
   - component: {fileID: 1655812082400559357}
+  - component: {fileID: 4031853793072998422}
   m_Layer: 5
   m_Name: FullScreen
   m_TagString: Untagged
@@ -565,15 +589,15 @@ RectTransform:
   m_GameObject: {fileID: 3541918844218443023}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4, y: 4, z: 4}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 3, y: 3, z: 3}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 5550621963483577073}
   m_Father: {fileID: 1003555692543793759}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 311.8, y: 151}
+  m_AnchoredPosition: {x: 273.9, y: 120.7}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1655812082400559357
@@ -595,7 +619,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 1003879952291895143}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 3
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -622,8 +646,42 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 1
+--- !u!95 &4031853793072998422
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3541918844218443023}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: edfe95bfa05d7664ab708e8e4f8a1984, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 2
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &3652793717709356972
 GameObject:
   m_ObjectHideFlags: 0
@@ -734,7 +792,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 10, y: -10}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3099880135817508376
@@ -898,6 +956,7 @@ GameObject:
   - component: {fileID: 6386525853784990100}
   - component: {fileID: 6412350746573643877}
   - component: {fileID: 8913459327301130667}
+  - component: {fileID: 6552600234942868113}
   m_Layer: 5
   m_Name: Settings
   m_TagString: Untagged
@@ -982,6 +1041,20 @@ MonoBehaviour:
   musicSlider: {fileID: 7036539606039800674}
   sfxSlider: {fileID: 1003879952291895143}
   sfxPreview: {fileID: 11400000, guid: b3a3011c91f4f9641a8afecfaa1bd872, type: 2}
+--- !u!114 &6552600234942868113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6011078493921970189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a20406a3d71412498a66509d79db9c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FullscreenToggle
+  defaultWindowedWidth: 1280
+  defaultWindowedHeight: 720
 --- !u!1 &6363973320799234167
 GameObject:
   m_ObjectHideFlags: 0
@@ -1195,7 +1268,7 @@ RectTransform:
   m_GameObject: {fileID: 7822786551199943912}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 9.73, y: 5.4731297, z: 0.50677}
+  m_LocalScale: {x: 19.2, y: 10.8, z: 0.50677}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1003555692543793759}
@@ -1226,7 +1299,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.7783019, g: 0.9818118, b: 1, a: 0.30588236}
+  m_Color: {r: 0.7783019, g: 0.9818118, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1250,6 +1323,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7413693230477971362}
   - component: {fileID: 1003879952291895143}
+  - component: {fileID: 8513997308814119610}
   m_Layer: 5
   m_Name: EffectSlider
   m_TagString: Untagged
@@ -1298,7 +1372,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 7036539606039800674}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 3
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
@@ -1330,6 +1404,28 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!95 &8513997308814119610
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8167571203742041504}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b4595fedac8949f4d89d1bb40d096721, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 2
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &9013489053989573368
 GameObject:
   m_ObjectHideFlags: 0
