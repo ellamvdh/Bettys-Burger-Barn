@@ -13,8 +13,8 @@ public class MenuController : MonoBehaviour
     [SerializeField] private GameObject firstMainMenuButton;
     [SerializeField] private GameObject firstSettingsElement;
 
-    [Header("Input")]
-    [SerializeField] private InputActionReference[] cancelActions;
+    [Header("Input (one entry per player's input asset)")]
+    [SerializeField] private InputActionReference[] cancelActions;  // e.g. Controls_Chef: ui/cancel
 
     private void OnEnable()
     {
@@ -33,8 +33,8 @@ public class MenuController : MonoBehaviour
 
     private void Start()
     {
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
+        //Cursor.visible = false;
+        //Cursor.lockState = CursorLockMode.Locked;
 
         ShowMainMenu();
     }

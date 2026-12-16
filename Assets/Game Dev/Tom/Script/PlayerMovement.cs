@@ -65,11 +65,11 @@ public class PlayerMovement : MonoBehaviour
         InteractButton.action.Enable();
         InteractButton.action.performed += Interact;
     }
-    private void OnDisable()
-    {
-        // Unsubscribe, otherwise pressing A after leaving the scene calls Interact on a destroyed player
-        InteractButton.action.performed -= Interact;
-    }
+    //private void OnDisable()
+    //{
+    //    playerControls.FindActionMap("Xbox Controller").Disable();
+    //    InteractButton.action.Disable();
+    //}
 
     private void Awake()
     {
@@ -85,13 +85,6 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        if (PauseMenuController.IsPaused)
-        {
-            moveAmount = Vector2.zero;
-            rotateAmount = Vector2.zero;
-            return;
-        }
-
         moveAmount = walkAction.ReadValue<Vector2>();
         rotateAmount = rotateAction.ReadValue<Vector2>();
 
@@ -204,8 +197,6 @@ public class PlayerMovement : MonoBehaviour
     //Interact with the object if A is pressed and the player is in range of the object.
     private void Interact(InputAction.CallbackContext context)
     {
-        if (PauseMenuController.IsPaused) return;   // A is also "confirm" in the menu
-
         Debug.Log("Interact pressed");
         if (PickedUp && PickedUpItem != null && npcInRange != null)
         {

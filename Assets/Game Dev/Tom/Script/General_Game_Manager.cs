@@ -35,17 +35,17 @@ public class General_Game_Manager : MonoBehaviour
         //if too many angry customers
         if(AngryCustomers == 3)
         {
-            //UnityEditor.EditorApplication.isPlaying = false;
+            UnityEditor.EditorApplication.isPlaying = false;
         }
         //if all happy customers served
         if(HappyCustomers == AmountOfCutsomers)
         {
-            //UnityEditor.EditorApplication.isPlaying = false;
+            UnityEditor.EditorApplication.isPlaying = false;
         }
         //if the daytime is over
         if(timer > DayTime)
         {
-            //UnityEditor.EditorApplication.isPlaying = false;
+            UnityEditor.EditorApplication.isPlaying = false;
         }
     }
 
