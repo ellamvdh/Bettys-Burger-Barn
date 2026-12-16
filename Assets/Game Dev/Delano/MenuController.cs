@@ -13,11 +13,22 @@ public class MenuController : MonoBehaviour
     [SerializeField] private GameObject firstMainMenuButton;
     [SerializeField] private GameObject firstSettingsElement;
 
-    [Header("Input (Controls_Chef)")]
-    [SerializeField] private InputActionReference cancelAction;  
+    [Header("Input (one entry per player's input asset)")]
+    [SerializeField] private InputActionReference[] cancelActions;  // e.g. Controls_Chef: ui/cancel
+
     private void OnEnable()
     {
-        cancelAction.action.Enable();
+        if (cancelActions == null) return;
+        foreach (var r in cancelActions)
+            if (r != null) r.action.Enable();
+    }
+
+    private bool AnyCancelPressed()
+    {
+        if (cancelActions == null) return false;
+        foreach (var r in cancelActions)
+            if (r != null && r.action.WasPressedThisFrame()) return true;
+        return false;
     }
 
     private void Start()
@@ -30,8 +41,7 @@ public class MenuController : MonoBehaviour
 
     private void Update()
     {
-        if (settingsPanel.activeSelf &&
-            cancelAction.action.WasPressedThisFrame())
+        if (settingsPanel.activeSelf && AnyCancelPressed())
         {
             ShowMainMenu();
         }
