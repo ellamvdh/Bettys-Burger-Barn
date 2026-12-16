@@ -105,25 +105,20 @@ public class PlayerMovement : MonoBehaviour
 
     private void Movement()
     {
-        if(moveAmount.x != 0 || moveAmount.y != 0 && activateMovement)
+       if (moveAmount != Vector2.zero)
         {
             Vector3 camRight = camera.transform.right;
             camRight.y = 0;
+            camRight.Normalize();
 
             Vector3 camForward = camera.transform.forward;
             camForward.y = 0;
+            camForward.Normalize();
 
-            Vector3 forwardRelative = (moveAmount.y * walkSpeed) * camForward;
-
-            Vector3 rigthRelative = (moveAmount.x * walkSpeed) * camRight;
-
-            Vector3 moveDir = forwardRelative + rigthRelative;
+            Vector3 moveDir = (camForward * moveAmount.y + camRight * moveAmount.x) * walkSpeed;
 
             rb.linearVelocity = new Vector3(moveDir.x, rb.linearVelocity.y, moveDir.z);
-
-            transform.forward = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
-
-            //transform.forward = new Vector3(Mathf.MoveTowards(transform.forward.x, rb.linearVelocity.x, 1f), 0, Mathf.MoveTowards(transform.forward.z, rb.linearVelocity.z, 1f));
+            transform.forward = new Vector3(moveDir.x, 0, moveDir.z);
         }
         else
         {
@@ -201,6 +196,7 @@ public class PlayerMovement : MonoBehaviour
     //Interact with the object if A is pressed and the player is in range of the object.
     private void Interact(InputAction.CallbackContext context)
     {
+        Debug.Log("Interact pressed");
         if (PickedUp && PickedUpItem != null && npcInRange != null)
         {
             Customer_Behaviour customer = npcInRange.GetComponent<Customer_Behaviour>();
