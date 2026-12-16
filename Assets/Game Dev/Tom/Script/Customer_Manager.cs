@@ -21,6 +21,8 @@ public class Customer_Manager : MonoBehaviour
     //Check if a Customer is in line
     private bool customer_In_Line;
 
+    public GameObject current_UI_Order;
+
     [SerializeField] private GameObject order_Wall;
 
     private void Awake()
@@ -74,6 +76,6 @@ public class Customer_Manager : MonoBehaviour
 
     public void SetOrderOnWall(GameObject ui_Order)
     {
-        Instantiate(ui_Order, order_Wall.transform);
+        current_UI_Order = Instantiate(ui_Order, order_Wall.transform);
     }
 }

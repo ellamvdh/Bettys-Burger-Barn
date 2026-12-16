@@ -28,18 +28,18 @@ public class Grab : MonoBehaviour, Interactable
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
-        {
-            canvas.SetActive(true);
-        }
+        //if (other.CompareTag("Player"))
+        //{
+        //    canvas.SetActive(true);
+        //}
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player"))
-        {
-            canvas.SetActive(false);
-        }
+        //if (other.CompareTag("Player"))
+        //{
+        //    canvas.SetActive(false);
+        //}
     }
 
 }

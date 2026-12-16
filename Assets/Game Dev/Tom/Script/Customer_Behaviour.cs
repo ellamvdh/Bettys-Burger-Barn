@@ -19,6 +19,7 @@ public class Customer_Behaviour : MonoBehaviour
     [SerializeField] private bool waitingForFood;
     public bool WaitingForFood => waitingForFood;
 
+    [SerializeField] private GameObject customer_UI_Order;
 
     private enum chosen_Food_Order
     {
@@ -81,7 +82,8 @@ public class Customer_Behaviour : MonoBehaviour
         {
             case chosen_Food_Order.Burger:
                 Burger_Order();
-                //Customer_Manager.Instance.SetOrderOnWall(Customer_Manager.Instance.UI_Order_Sets[0]);
+                Customer_Manager.Instance.SetOrderOnWall(Customer_Manager.Instance.UI_Order_Sets[0]);
+                customer_UI_Order = Customer_Manager.Instance.current_UI_Order;
                 break;
 
             //case chosen_Food_Order.Burger_Fries:
@@ -122,17 +124,17 @@ public class Customer_Behaviour : MonoBehaviour
 
         if (Check_Order(holder))
         {
-            General_Game_Manager.Instance.score += 5;
+            //General_Game_Manager.Instance.score += 5;
             General_Game_Manager.Instance.HappyCustomers++;
             StartCoroutine(IsEating());
         }
         else
         {
             //Fail function
-            General_Game_Manager.Instance.score -= 3;
-            General_Game_Manager.Instance.AngryCustomers++;
+            //General_Game_Manager.Instance.score -= 3;
             Leave();
             Debug.Log("Wrong Order");
+            General_Game_Manager.Instance.AngryCustomers++;
         }
     }
 
@@ -184,8 +186,10 @@ public class Customer_Behaviour : MonoBehaviour
 
     private void Leave()
 {
-    npcSeatAssigner.LeaveSeat();
-    Destroy(gameObject);
+        npcSeatAssigner.LeaveSeat();
+
+        Destroy(customer_UI_Order);
+        Destroy(gameObject);
 }
 
     private IEnumerator IsEating()
@@ -201,6 +205,8 @@ public class Customer_Behaviour : MonoBehaviour
 
         // done eating, leave the seat dirty for the server to clean
         npcSeatAssigner.FinishAndLeave();
+
+        Destroy(customer_UI_Order);
         Destroy(gameObject);
     }
 }

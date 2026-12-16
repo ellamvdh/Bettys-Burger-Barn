@@ -59,6 +59,7 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private InputActionReference InteractButton;
 
+
     private void OnEnable()
     {
         InteractButton.action.Enable();
@@ -218,6 +219,7 @@ public class PlayerMovement : MonoBehaviour
         else if (canInteract && interactableObject != null && !PickedUp)
         {
             GrabObject();
+            Debug.Log("work?");
         }
 
         if (npcInRange != null)
@@ -288,6 +290,7 @@ public class PlayerMovement : MonoBehaviour
             {
                 if (activeGrab != null) activeGrab.OnIngredientChosen -= SpawnFood;
                 activeGrab = grab;
+                grab.ChooseIngredient(0);
                 activeGrab.OnIngredientChosen += SpawnFood;
             }
             return;
