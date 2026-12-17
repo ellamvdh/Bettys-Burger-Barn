@@ -3,7 +3,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-// Pause menu = the settings panel. Pausing opens it, cancel closes it and resumes.
+
 public class PauseMenuController : MonoBehaviour
 {
     [Header("Panel")]
@@ -13,8 +13,8 @@ public class PauseMenuController : MonoBehaviour
     [SerializeField] private GameObject firstSettingsElement;
 
     [Header("Input ()")]
-    [SerializeField] private InputActionReference[] pauseActions;   // e.g. Controls_Chef: Xbox Controller/pause
-    [SerializeField] private InputActionReference[] cancelActions;  // e.g. Controls_Chef: ui/cancel
+    [SerializeField] private InputActionReference[] pauseActions;   
+    [SerializeField] private InputActionReference[] cancelActions; 
 
     [Header("Scenes")]
     [SerializeField] private string mainMenuSceneName = "MainMenu";
@@ -35,11 +35,13 @@ public class PauseMenuController : MonoBehaviour
 
     private void Update()
     {
+        if (General_Game_Manager.Instance != null && General_Game_Manager.Instance.IsGameOver) return;
+
         if (!IsPaused)
         {
             if (AnyPressed(pauseActions)) Pause();
         }
-        else if (AnyPressed(cancelActions))   // B / Start / Esc from either player
+        else if (AnyPressed(cancelActions)) 
         {
             Resume();
         }

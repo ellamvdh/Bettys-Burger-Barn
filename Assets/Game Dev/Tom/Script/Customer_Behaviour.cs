@@ -39,6 +39,7 @@ public class Customer_Behaviour : MonoBehaviour
     public void Sit_Action()
     {
         //table_Size.Chose_Seat(gameObject);
+        General_Game_Manager.Instance.RegisterCustomerArrived();
         Customer_Manager.Instance.Customer_Respawn();
         StartCoroutine(Choose_Order());
     }
@@ -125,7 +126,6 @@ public class Customer_Behaviour : MonoBehaviour
         if (Check_Order(holder))
         {
             //General_Game_Manager.Instance.score += 5;
-            General_Game_Manager.Instance.HappyCustomers++;
             StartCoroutine(IsEating());
         }
         else
@@ -134,20 +134,14 @@ public class Customer_Behaviour : MonoBehaviour
             //General_Game_Manager.Instance.score -= 3;
             Leave();
             Debug.Log("Wrong Order");
-            General_Game_Manager.Instance.AngryCustomers++;
+            General_Game_Manager.Instance.RegisterAngryCustomer();
         }
     }
 
-    // Debug: rzight-click the component header in Play mode and pick this to skip the chef
+    // Debug: rzight-click the component header in Play mode and pick this to skip
     [ContextMenu("Debug: Give Correct Food")]
     private void Debug_Give_Food()
     {
-        if (!waitingForFood)
-        {
-            Debug.Log("Customer isn't waiting for food yet");
-            return;
-        }
-
         waitingForFood = false;
         StartCoroutine(IsEating());
     }
@@ -203,8 +197,8 @@ public class Customer_Behaviour : MonoBehaviour
             Debug.Log("Eating");
         }
 
-        // done eating, leave the seat dirty for the server to clean
         npcSeatAssigner.FinishAndLeave();
+        General_Game_Manager.Instance.RegisterHappyCustomer();
 
         Destroy(customer_UI_Order);
         Destroy(gameObject);
